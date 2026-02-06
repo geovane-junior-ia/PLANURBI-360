@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Níveis de Conformidade CIB - PLANURBI</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #f8fafc; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            font-family: 'Roboto', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        .header-section {
+            padding: 2.5rem 4rem 1rem 4rem;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: #1e3a8a;
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            flex: 1;
+            padding: 0 4rem 3rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 180px repeat(3, 1fr);
+            gap: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .table-header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 1.25rem 1rem;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .table-header.label {
+            background-color: #0f172a;
+            justify-content: flex-end;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .table-header .icon {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .table-header .title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .table-header .price {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        .table-row-label {
+            background-color: #f1f5f9;
+            padding: 1rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table-cell {
+            background-color: white;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        .table-cell:last-child {
+            border-right: none;
+        }
+
+        .table-cell.basico { border-left: 4px solid #64748b; }
+        .table-cell.ready { border-left: 4px solid #2563eb; }
+        .table-cell.premium { border-left: 4px solid #059669; }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge.success { background-color: #d1fae5; color: #065f46; }
+        .badge.warning { background-color: #fef3c7; color: #92400e; }
+        .badge.danger { background-color: #fee2e2; color: #991b1b; }
+
+        /* Bottom Note */
+        .upgrade-note {
+            background-color: #f0fdf4;
+            border-left: 5px solid #059669;
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .upgrade-icon {
+            font-size: 2rem;
+            color: #059669;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header-section">
+<h1>PLANURBI - <span class="text-blue-600">Soluções para Cada Necessidade</span></h1>
+<p class="subtitle">Modelo híbrido que permite adequação imediata e evolução progressiva</p>
+</div>
+
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Comparison Table -->
+<div class="comparison-table">
+<!-- Headers -->
+<div class="table-header label">
+<span style="font-size: 0.75rem; text-transform: uppercase; opacity: 0.7;">Critério</span>
+</div>
+<div class="table-header">
+<div class="icon"><i class="fas fa-map-marked"></i></div>
+<div class="title">CIB Básico</div>
+<div class="price">R$ 200-300/imóvel</div>
+</div>
+<div class="table-header">
+<div class="icon"><i class="fas fa-certificate"></i></div>
+<div class="title">CIB-Ready</div>
+<div class="price">R$ 400-600/imóvel</div>
+</div>
+<div class="table-header">
+<div class="icon"><i class="fas fa-trophy"></i></div>
+<div class="title">Premium</div>
+<div class="price">R$ 800-1.200/imóvel</div>
+</div>
+
+<!-- Row: Tecnologia -->
+<div class="table-row-label">Tecnologia</div>
+<div class="table-cell basico">GPS PWA</div>
+<div class="table-cell ready"><strong>RTK-GPS</strong></div>
+<div class="table-cell premium"><strong>Aerofoto + RTK</strong></div>
+
+<!-- Row: Precisão -->
+<div class="table-row-label">Precisão</div>
+<div class="table-cell basico">5-15m</div>
+<div class="table-cell ready"><strong class="text-blue-600">1-2cm ✓</strong></div>
+<div class="table-cell premium"><strong class="text-green-600">&lt;1cm ✓</strong></div>
+
+<!-- Row: NBR 17047 -->
+<div class="table-row-label">NBR 17047</div>
+<div class="table-cell basico"><span class="badge danger">❌ Não atende</span></div>
+<div class="table-cell ready"><span class="badge success">✅ Atende</span></div>
+<div class="table-cell premium"><span class="badge success">✅ Supera</span></div>
+
+<!-- Row: CIB Compliance -->
+<div class="table-row-label">CIB Compliance</div>
+<div class="table-cell basico"><span class="badge warning">✅ Mínimo</span></div>
+<div class="table-cell ready"><span class="badge success">✅ Total</span></div>
+<div class="table-cell premium"><span class="badge success">✅ Total</span></div>
+
+<!-- Row: Público-alvo -->
+<div class="table-row-label">Público-alvo</div>
+<div class="table-cell basico">Municípios<br/>pequenos</div>
+<div class="table-cell ready">Municípios<br/>médios/grandes</div>
+<div class="table-cell premium">Grandes<br/>cidades</div>
+
+<!-- Row: Segurança Jurídica -->
+<div class="table-row-label">Segurança Jurídica</div>
+<div class="table-cell basico">Básica</div>
+<div class="table-cell ready"><strong class="text-blue-600">Alta</strong></div>
+<div class="table-cell premium"><strong class="text-green-600">Máxima</strong></div>
+</div>
+
+<!-- Upgrade Note -->
+<div class="upgrade-note">
+<div class="upgrade-icon">
+<i class="fas fa-arrow-circle-up"></i>
+</div>
+<div>
+<h3 class="text-green-800 font-bold mb-1 text-lg">Caminho de Evolução</h3>
+<p class="text-green-900 leading-relaxed">
+                        Oferecemos caminho de upgrade: comece com o <strong>CIB Básico</strong> para adequação imediata e evolua 
+                        para <strong>CIB-Ready</strong> ou <strong>Premium</strong> quando houver disponibilidade orçamentária. 
+                        Garantimos <strong>compatibilidade total</strong> entre os níveis.
+                    </p>
+</div>
+</div>
+</div>
+
+<div class="page-number">04B</div>
+</div>
+</body>
+</html>

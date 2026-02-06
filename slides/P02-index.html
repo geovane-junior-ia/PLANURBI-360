@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Desafio Urgente - PLANURBI</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #f1f5f9; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        /* Layout Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            height: 100%;
+        }
+
+        /* Left Side - Dark Warning */
+        .left-panel {
+            background-color: #1e3a8a; /* Blue 900 */
+            color: white;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        /* Pattern Overlay simulated without gradients */
+        .pattern-dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#3b82f6 1px, transparent 1px); /* Use small dots */
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+
+        /* Right Side - Detailed Risks */
+        .right-panel {
+            padding: 4rem 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: white;
+        }
+
+        /* Typography */
+        h1 { font-family: 'Montserrat', sans-serif; }
+        
+        .alert-box {
+            background-color: #ef4444; /* Red 500 */
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+
+        .risk-card {
+            background-color: #f1f5f9;
+            border-left: 6px solid #ef4444;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .risk-card.secondary {
+            border-left-color: #f59e0b; /* Amber 500 */
+        }
+
+        .risk-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            margin-top: 0.25rem;
+        }
+
+        .stat-highlight {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        /* Footer Strip */
+        .footer-strip {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background-color: #ef4444;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<div class="content-grid">
+<!-- Left Panel: The Core Urgent Message -->
+<div class="left-panel">
+<div class="pattern-dots"></div>
+<div style="z-index: 2;">
+<div class="alert-box">
+<i class="fas fa-exclamation-triangle mr-2"></i> Janela Crítica
+                </div>
+<h1 class="text-5xl font-extrabold mb-8 leading-tight">
+                    Risco Fiscal<br/>
+<span class="text-blue-300">Iminente</span>
+</h1>
+<p class="text-xl text-blue-100 mb-12 font-light leading-relaxed">
+                    O município enfrenta um prazo legal expirando que ameaça diretamente a saúde financeira da gestão.
+                </p>
+<div class="border-t border-blue-700 pt-8">
+<p class="text-sm text-blue-300 uppercase tracking-widest mb-2 font-bold">Impacto Direto</p>
+<p class="stat-highlight">20%</p>
+<p class="text-lg font-medium">Suspensão de Repasses<br/>de Receitas Patrimoniais</p>
+</div>
+</div>
+</div>
+<!-- Right Panel: Detailed Consequences -->
+<div class="right-panel">
+<h2 class="text-3xl font-bold text-slate-800 mb-2 font-montserrat">Consequências da</h2>
+<h2 class="text-3xl font-bold text-red-600 mb-8 font-montserrat">Não Conformidade</h2>
+<!-- Risk 1 -->
+<div class="risk-card">
+<div class="risk-icon text-red-600">
+<i class="fas fa-hand-holding-usd"></i>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-800 mb-1">Bloqueio de Receitas da União</h3>
+<p class="text-slate-600 leading-relaxed">
+                        O descumprimento das normas federais de atualização cadastral resulta no bloqueio automático de transferências voluntárias e constitucionais.
+                    </p>
+</div>
+</div>
+<!-- Risk 2 -->
+<div class="risk-card secondary">
+<div class="risk-icon text-amber-500">
+<i class="fas fa-chart-pie"></i>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-800 mb-1">Perda de Base para o IBS</h3>
+<p class="text-slate-600 leading-relaxed">
+                        Sem a atualização imobiliária agora, o município perderá a base de cálculo histórica para a transição do novo Imposto sobre Bens e Serviços (Reforma 2026).
+                    </p>
+</div>
+</div>
+<!-- List of additional impacts -->
+<div class="mt-4">
+<p class="text-sm font-bold text-slate-500 uppercase mb-4 tracking-wider">Outros Impactos Operacionais</p>
+<ul class="space-y-3">
+<li class="flex items-center text-slate-700">
+<i class="fas fa-times-circle text-slate-400 mr-3"></i>
+<p>Aumento de litígios e contestações judiciais</p>
+</li>
+<li class="flex items-center text-slate-700">
+<i class="fas fa-times-circle text-slate-400 mr-3"></i>
+<p>Insegurança jurídica na cobrança de IPTU</p>
+</li>
+<li class="flex items-center text-slate-700">
+<i class="fas fa-times-circle text-slate-400 mr-3"></i>
+<p>Danos à reputação da gestão municipal</p>
+</li>
+<li class="flex items-center text-slate-700">
+<i class="fas fa-exclamation-triangle text-amber-500 mr-3"></i>
+<p><strong>Prazo CIB</strong> (Cadastro Imobiliário Brasileiro): até 2027</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Red Footer Line to emphasize urgency -->
+<div class="footer-strip"></div>
+<!-- Page Number -->
+<div class="absolute bottom-4 right-6 text-slate-400 text-sm font-mono">02</div>
+</div>
+</body>
+</html>

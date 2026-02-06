@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pilar 2 - AI Agent 24/7</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #f8fafc; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            background-color: white;
+            font-family: 'Roboto', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Left Panel - Image Area */
+        .left-panel {
+            width: 45%;
+            height: 100%;
+            position: relative;
+            background-color: #059669; /* Verde Institucional para combinar com WhatsApp/Pilar 2 */
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mockup Background Pattern */
+        .pattern-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+            z-index: 1;
+        }
+
+        .phone-mockup-container {
+            position: relative;
+            z-index: 10;
+            height: 85%;
+            width: auto;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.25));
+            transform: rotate(-2deg);
+            transition: transform 0.5s ease;
+        }
+
+        .feature-image {
+            height: 100%;
+            width: auto;
+            border-radius: 40px;
+            border: 8px solid #1e293b;
+        }
+
+        .image-caption-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 2rem 1.5rem 2rem;
+            background-color: rgba(6, 78, 59, 0.9); /* Emerald 900 with opacity */
+            z-index: 20;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Right Panel - Content Area */
+        .right-panel {
+            width: 55%;
+            height: 100%;
+            padding: 3rem 4rem 3rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #ffffff;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: #1e3a8a; /* Blue 900 */
+        }
+
+        /* Badge Style */
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background-color: #ecfdf5; /* Emerald 50 */
+            color: #059669; /* Emerald 600 */
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+            width: fit-content;
+            border: 1px solid #a7f3d0;
+        }
+
+        /* Feature List Styling */
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .icon-wrapper {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background-color: #f0fdf4; /* Green 50 */
+            color: #16a34a; /* Green 600 */
+            border: 1px solid #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1.25rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Highlight Box - Blue for Trust */
+        .highlight-box {
+            background-color: #eff6ff; /* Blue 50 */
+            border-left: 5px solid #2563eb; /* Blue 600 */
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-family: monospace;
+        }
+
+        /* Decorative Dots */
+        .dots-deco {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 120px;
+            height: 120px;
+            background-image: url('data:image/svg+xml,%3Csvg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"%3E%3Ccircle cx="2" cy="2" r="2" fill="%23cbd5e1" fill-opacity="0.6"/%3E%3C/svg%3E');
+            z-index: 0;
+        }
+
+        /* WhatsApp Bubble Style for Image Caption */
+        .wa-bubble {
+            background-color: #dcf8c6;
+            color: #075e54;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Left Panel with Image -->
+<div class="left-panel">
+<div class="pattern-overlay"></div>
+<div class="phone-mockup-container">
+<img alt="Interface WhatsApp AI Agent" class="feature-image" src="https://www.genspark.ai/api/files/s/ktERBCXj?cache_control=3600"/>
+</div>
+<div class="image-caption-bar">
+<div class="flex items-center space-x-2 text-green-300 mb-2">
+<i class="fab fa-whatsapp text-2xl"></i>
+<span class="text-xs font-bold uppercase tracking-wider">Canal Oficial</span>
+</div>
+<p class="text-white font-medium text-lg leading-snug">Atendimento automatizado no aplicativo que o cidadão já utiliza todos os dias.</p>
+</div>
+</div>
+<!-- Right Panel with Content -->
+<div class="right-panel">
+<div class="dots-deco"></div>
+<div class="relative z-10">
+<div class="pill-badge">
+<i class="fas fa-robot mr-2"></i>
+                Pilar 2: Atendimento Automatizado
+            </div>
+<h1 class="text-4xl font-extrabold mb-8 leading-tight text-slate-900">
+                AI Agent — Atendimento <br/>
+<span class="text-green-600">Virtual 24/7</span>
+</h1>
+<!-- Feature List -->
+<div>
+<div class="feature-item">
+<div class="icon-wrapper">
+<i class="fab fa-whatsapp"></i>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-800 mb-1">Canal Nativo WhatsApp</h3>
+<p class="text-slate-600 leading-relaxed">Sem necessidade de baixar novos apps. O cidadão resolve tudo pelo canal de comunicação mais popular do país.</p>
+</div>
+</div>
+<div class="feature-item">
+<div class="icon-wrapper">
+<i class="fas fa-chalkboard-teacher"></i>
+</div>
+<div>
+<h3 class="text-xl font-bold text-slate-800 mb-1">Transparência Fiscal</h3>
+<p class="text-slate-600 leading-relaxed">A IA explica o cálculo do IPTU e as atualizações cadastrais de forma didática, reduzindo dúvidas e resistência.</p>
+</div>
+</div>
+</div>
+<!-- Highlight Box for Efficiency -->
+<div class="highlight-box">
+<h3 class="text-blue-800 font-bold mb-2 flex items-center text-lg">
+<i class="fas fa-bolt mr-2"></i>
+                    Eficiência de Arrecadação
+                </h3>
+<p class="text-blue-900 text-sm leading-relaxed">
+                    Emissão de <strong>boletos, consultas de débitos e parcelamentos instantâneos</strong> sem filas e sem burocracia, disponível 24 horas por dia.
+                </p>
+</div>
+</div>
+<div class="page-number">06</div>
+</div>
+</div>
+</body>
+</html>

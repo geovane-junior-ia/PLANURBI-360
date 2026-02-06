@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Próximos Passos e Contato</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #f8fafc; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            background-color: white;
+            font-family: 'Roboto', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Decorative Background Elements */
+        .bg-shape-1 {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background-color: #1e3a8a; /* Blue 900 */
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+            z-index: 0;
+        }
+
+        .bg-shape-2 {
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background-color: #f1f5f9;
+            z-index: 0;
+        }
+
+        .dot-pattern {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            width: 150px;
+            height: 150px;
+            background-image: radial-gradient(#cbd5e1 2px, transparent 2px);
+            background-size: 20px 20px;
+            z-index: 0;
+        }
+
+        /* Layout Columns */
+        .left-col {
+            width: 50%;
+            padding: 4rem 2rem 4rem 5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .right-col {
+            width: 50%;
+            padding: 4rem 5rem 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            color: #1e3a8a;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #64748b;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        /* Action Cards (Left Side) */
+        .action-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .action-card {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, border-color 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card:hover {
+            transform: translateX(10px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 6px;
+        }
+
+        .card-1::before { background-color: #3b82f6; } /* Blue */
+        .card-2::before { background-color: #8b5cf6; } /* Purple */
+        .card-3::before { background-color: #059669; } /* Green */
+
+        .step-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #cbd5e1;
+            margin-right: 1.5rem;
+            min-width: 2rem;
+        }
+
+        .card-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-content p {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .card-icon {
+            margin-left: auto;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e3a8a;
+            font-size: 1rem;
+        }
+
+        /* Right Side Content */
+        .contact-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background-color: white;
+            color: #1e3a8a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-right: 1.25rem;
+        }
+
+        .contact-text label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.8;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-text div {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        /* Logo Area */
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo-plan { color: white; }
+        .logo-urbi { color: #4ade80; /* Green 400 */ }
+
+        .tagline {
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.9;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            padding-top: 1rem;
+            width: 100%;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            background-color: #059669; /* Emerald 600 */
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            border: 2px solid transparent;
+        }
+        
+        .cta-arrow {
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-family: monospace;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Backgrounds -->
+<div class="bg-shape-1"></div>
+<div class="bg-shape-2"></div>
+<div class="dot-pattern"></div>
+<!-- Left Column: Steps -->
+<div class="left-col">
+<h1>Próximos<br/><span class="text-blue-600">Passos</span></h1>
+<p class="subtitle">O caminho para a conformidade fiscal e modernização começa hoje.</p>
+<div class="action-steps">
+<!-- Step 1 -->
+<div class="action-card card-1">
+<div class="step-number">01</div>
+<div class="card-content">
+<h3>Diagnóstico Gratuito</h3>
+<p>Validação da base atual e estimativa detalhada de ROI.</p>
+</div>
+<div class="card-icon">
+<i class="fas fa-search-dollar"></i>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="action-card card-2">
+<div class="step-number">02</div>
+<div class="card-content">
+<h3>Workshop Técnico-Jurídico</h3>
+<p>Alinhamento com Procuradoria e Secretaria da Fazenda.</p>
+</div>
+<div class="card-icon">
+<i class="fas fa-chalkboard-teacher"></i>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="action-card card-3">
+<div class="step-number">03</div>
+<div class="card-content">
+<h3>Piloto em 30 Dias</h3>
+<p>Teste prático em bairro prioritário sem custo inicial.</p>
+</div>
+<div class="card-icon">
+<i class="fas fa-rocket"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Contact & Brand -->
+<div class="right-col">
+<h2>Vamos conversar?</h2>
+<div class="contact-box">
+<div class="contact-item">
+<div class="contact-icon">
+<i class="fas fa-envelope"></i>
+</div>
+<div class="contact-text">
+<label>E-mail Corporativo</label>
+<div>contato@planurbi.com</div>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">
+<i class="fas fa-phone-alt"></i>
+</div>
+<div class="contact-text">
+<label>Central de Atendimento</label>
+<div>(XX) 4004-XXXX</div>
+</div>
+</div>
+</div>
+<!-- Branding -->
+<div class="logo-area">
+<div class="logo-text">
+<span class="logo-plan">PLAN</span><span class="logo-urbi">URBI</span>
+</div>
+<p class="tagline">Inteligência que Transforma a Gestão Pública.</p>
+</div>
+<!-- CTA Visual Button (Non-functional in slide, but visual cue) -->
+<div class="cta-button">
+            Solicitar Demonstração
+            <div class="cta-arrow"><i class="fas fa-chevron-right"></i></div>
+</div>
+</div>
+<div class="page-number">12</div>
+</div>
+</body>
+</html>

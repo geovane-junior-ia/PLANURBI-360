@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pilar 2 - Eficiência Operacional e Economia</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #f8fafc; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            background-color: white;
+            font-family: 'Roboto', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Left Panel - Content Area */
+        .left-panel {
+            width: 50%;
+            height: 100%;
+            padding: 3rem 3rem 3rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #ffffff;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Right Panel - Visual Area */
+        .right-panel {
+            width: 50%;
+            height: 100%;
+            position: relative;
+            background-color: #1e293b; /* Slate 900 */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Background Pattern for Right Panel - Solid color to avoid gradients */
+        .bg-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #1e293b;
+            z-index: 1;
+        }
+        
+        /* Decorative Circles instead of Gradient Grid */
+        .circle-dec {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        .c1 { width: 400px; height: 400px; top: -100px; right: -100px; }
+        .c2 { width: 200px; height: 200px; bottom: 50px; left: 50px; }
+        .c3 { width: 50px; height: 50px; top: 100px; left: 150px; background-color: rgba(59, 130, 246, 0.1); }
+
+        /* Typography */
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: #1e3a8a; /* Blue 900 */
+        }
+
+        /* Badge Style */
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background-color: #ecfdf5; /* Emerald 50 */
+            color: #059669; /* Emerald 600 */
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+            border: 1px solid #a7f3d0;
+        }
+
+        /* List Styling */
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* Stat Card */
+        .stat-card {
+            background-color: #1e40af; /* Blue 800 */
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            width: 100px;
+            height: 100px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        /* Dashboard Mockup in Right Panel */
+        .dashboard-mockup {
+            width: 480px;
+            height: 380px;
+            background-color: #f1f5f9;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .dash-header {
+            background-color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .dash-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            flex: 1;
+        }
+
+        .kpi-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+        }
+
+        .kpi-card {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            flex: 1;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .kpi-title {
+            font-size: 0.65rem;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .kpi-change {
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            margin-top: 0.25rem;
+        }
+
+        .chart-area {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1rem;
+            flex: 1;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 10px;
+            position: relative;
+        }
+
+        .chart-bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .chart-bar-container {
+            height: 80px;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .c-bar-1 { width: 12px; background-color: #cbd5e1; border-radius: 2px 2px 0 0; }
+        .c-bar-2 { width: 12px; background-color: #3b82f6; border-radius: 2px 2px 0 0; }
+
+        .chart-label {
+            font-size: 0.6rem;
+            color: #94a3b8;
+            margin-top: 0.5rem;
+        }
+
+        /* Floating Tags */
+        .float-tag {
+            position: absolute;
+            padding: 0.5rem 1rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            z-index: 20;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 2rem;
+            left: 4rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Left Panel: Content -->
+<div class="left-panel">
+<div class="pill-badge">
+<i class="fas fa-tachometer-alt mr-2"></i>
+                Pilar 2: Eficiência Pública
+            </div>
+<h1 class="text-4xl font-extrabold mb-6 leading-tight text-slate-900">
+                Eficiência Operacional &amp; <br/>
+<span class="text-blue-600">Economia Real</span>
+</h1>
+<p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                Modernize o atendimento municipal, reduzindo drasticamente os custos fixos e aumentando a satisfação do cidadão com serviços digitais ágeis.
+            </p>
+<div class="space-y-6">
+<!-- Item 1 -->
+<div class="feature-item">
+<div class="icon-box">
+<i class="fas fa-users-slash"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-800 mb-1">Fim das Filas no Balcão</h3>
+<p class="text-slate-500 text-sm leading-relaxed">
+                            Atendimento simultâneo e ilimitado via WhatsApp, liberando servidores para funções estratégicas.
+                        </p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="feature-item">
+<div class="icon-box">
+<i class="fas fa-network-wired"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-800 mb-1">Integração Total</h3>
+<p class="text-slate-500 text-sm leading-relaxed">
+                            Conectado nativamente ao ERP da prefeitura e gateways de pagamento para baixa automática de débitos.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Stat Highlight -->
+<div class="stat-card">
+<div class="mr-4">
+<i class="fas fa-piggy-bank text-4xl text-green-300"></i>
+</div>
+<div>
+<div class="text-3xl font-extrabold text-white">R$ 80.000<span class="text-sm font-normal text-blue-200">/ano</span></div>
+<div class="text-blue-100 text-sm font-medium">Economia estimada em estrutura de atendimento</div>
+</div>
+</div>
+<div class="page-number">07</div>
+</div>
+<!-- Right Panel: Visual Mockup -->
+<div class="right-panel">
+<div class="bg-decoration"></div>
+<div class="circle-dec c1"></div>
+<div class="circle-dec c2"></div>
+<div class="circle-dec c3"></div>
+<!-- Dashboard Mockup -->
+<div class="dashboard-mockup">
+<div class="dash-header">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+<i class="fas fa-city"></i>
+</div>
+<div>
+<div class="text-xs font-bold text-slate-800">Painel de Gestão</div>
+<div class="text-[10px] text-slate-500">Atendimento ao Cidadão</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-[10px] font-bold text-green-600 uppercase">Online</span>
+</div>
+</div>
+<div class="dash-body">
+<!-- Row 1: KPIs -->
+<div class="kpi-row">
+<div class="kpi-card">
+<div class="kpi-title">Tickets/Mês</div>
+<div class="kpi-value">15.4k</div>
+<div class="kpi-change text-green-600">
+<i class="fas fa-arrow-up mr-1"></i> 12%
+                            </div>
+</div>
+<div class="kpi-card">
+<div class="kpi-title">Tempo Médio</div>
+<div class="kpi-value">45s</div>
+<div class="kpi-change text-green-600">
+<i class="fas fa-arrow-down mr-1"></i> -3min
+                            </div>
+</div>
+<div class="kpi-card">
+<div class="kpi-title">Satisfação</div>
+<div class="kpi-value">4.8</div>
+<div class="kpi-change text-yellow-500">
+<i class="fas fa-star mr-1"></i> CSAT
+                            </div>
+</div>
+</div>
+<!-- Row 2: Chart -->
+<div class="chart-area">
+<div class="absolute top-3 left-4 text-xs font-bold text-slate-700">Volume de Atendimentos (Digital vs Físico)</div>
+<!-- Bar Group 1 -->
+<div class="chart-bar-group">
+<div class="chart-bar-container">
+<div class="c-bar-1" style="height: 60%"></div>
+<div class="c-bar-2" style="height: 20%"></div>
+</div>
+<div class="chart-label">Q1</div>
+</div>
+<!-- Bar Group 2 -->
+<div class="chart-bar-group">
+<div class="chart-bar-container">
+<div class="c-bar-1" style="height: 50%"></div>
+<div class="c-bar-2" style="height: 40%"></div>
+</div>
+<div class="chart-label">Q2</div>
+</div>
+<!-- Bar Group 3 -->
+<div class="chart-bar-group">
+<div class="chart-bar-container">
+<div class="c-bar-1" style="height: 30%"></div>
+<div class="c-bar-2" style="height: 70%"></div>
+</div>
+<div class="chart-label">Q3</div>
+</div>
+<!-- Bar Group 4 -->
+<div class="chart-bar-group">
+<div class="chart-bar-container">
+<div class="c-bar-1" style="height: 15%"></div>
+<div class="c-bar-2" style="height: 90%"></div>
+</div>
+<div class="chart-label">Q4</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Tags -->
+<div class="float-tag" style="top: 15%; right: 10%;">
+<i class="fas fa-robot text-blue-500 mr-2"></i> IA Ativa
+        </div>
+<div class="float-tag" style="bottom: 20%; left: 8%;">
+<i class="fas fa-check-circle text-green-500 mr-2"></i> 98% Resolutividade
+        </div>
+</div>
+</div>
+</body>
+</html>

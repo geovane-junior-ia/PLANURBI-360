@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cronograma de Implementação</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #f8fafc; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            font-family: 'Roboto', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        .header-area {
+            padding: 3rem 4rem 1rem 4rem;
+            z-index: 10;
+        }
+
+        .title-group h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #1e3a8a; /* Blue 900 */
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .title-group p {
+            color: #64748b;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Timeline Container */
+        .timeline-container {
+            flex: 1;
+            padding: 1rem 4rem 4rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* The Main Line Background */
+        .timeline-track {
+            position: absolute;
+            top: 45%; /* Slightly higher to align with markers */
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background-color: #e2e8f0;
+            z-index: 1;
+            border-radius: 4px;
+        }
+        
+        /* The Active Line (Simulated Progress) */
+        .timeline-progress {
+            position: absolute;
+            top: 45%;
+            left: 10%;
+            width: 80%; /* Full width for plan */
+            height: 4px;
+            background-color: #3b82f6; /* Blue 500 */
+            z-index: 1;
+            border-radius: 4px;
+        }
+
+        .timeline-items {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            z-index: 10;
+            padding: 0 1rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 260px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Top Labels (Month) */
+        .month-label {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+
+        .phase-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Markers on Line */
+        .timeline-marker-container {
+            position: relative;
+            height: 60px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-marker {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            border: 4px solid #3b82f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3b82f6;
+            font-size: 0.875rem;
+            font-weight: 800;
+            z-index: 20;
+            box-shadow: 0 0 0 6px white; /* Fake padding around marker to break line */
+        }
+        
+        /* Card Style */
+        .timeline-card {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+        }
+        
+        .timeline-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: #bfdbfe;
+        }
+
+        /* Triangle pointing up */
+        .timeline-card::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 12px;
+            height: 12px;
+            background-color: white;
+            border-left: 1px solid #e2e8f0;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .timeline-card:hover::before {
+            border-color: #bfdbfe;
+        }
+
+        /* Icon inside Card */
+        .card-icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        /* Specific Colors per Phase */
+        /* Phase 1: Grey/Blue */
+        .phase-1 .timeline-marker { border-color: #64748b; color: #64748b; }
+        .phase-1 .card-icon-box { background-color: #f1f5f9; color: #475569; }
+        
+        /* Phase 2: Blue */
+        .phase-2 .timeline-marker { border-color: #3b82f6; color: #3b82f6; }
+        .phase-2 .card-icon-box { background-color: #eff6ff; color: #2563eb; }
+        
+        /* Phase 3: Indigo */
+        .phase-3 .timeline-marker { border-color: #4f46e5; color: #4f46e5; }
+        .phase-3 .card-icon-box { background-color: #eef2ff; color: #4338ca; }
+        
+        /* Phase 4: Green */
+        .phase-4 .timeline-marker { border-color: #059669; color: #059669; }
+        .phase-4 .card-icon-box { background-color: #ecfdf5; color: #047857; }
+
+        /* Decorative Elements */
+        .bg-dots {
+            position: absolute;
+            bottom: 2rem;
+            left: 3rem;
+            width: 150px;
+            height: 100px;
+            background-image: url('data:image/svg+xml,%3Csvg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"%3E%3Ccircle cx="2" cy="2" r="2" fill="%23cbd5e1" fill-opacity="0.5"/%3E%3C/svg%3E');
+            z-index: 0;
+        }
+
+        .bg-circle-top {
+            position: absolute;
+            top: -100px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background-color: #f8fafc;
+            z-index: 0;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-family: monospace;
+        }
+        
+        /* Tag styling */
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        .tag-plan { background-color: #e2e8f0; color: #475569; }
+        .tag-act { background-color: #dbeafe; color: #1e40af; }
+        .tag-dlv { background-color: #e0e7ff; color: #4338ca; }
+        .tag-go { background-color: #d1fae5; color: #065f46; }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Decor -->
+<div class="bg-circle-top"></div>
+<div class="bg-dots"></div>
+<!-- Header -->
+<div class="header-area">
+<div class="title-group">
+<h1>Cronograma de <span class="text-blue-600">Implementação</span></h1>
+<p>Plano de execução acelerada em 5 meses para adequação fiscal imediata</p>
+</div>
+</div>
+<!-- Main Timeline -->
+<div class="timeline-container">
+<!-- Connecting Line -->
+<div class="timeline-progress"></div>
+<div class="timeline-items">
+<!-- Item 1 -->
+<div class="timeline-item phase-1">
+<div class="month-label">Mês 1</div>
+<div class="phase-label">Diagnóstico</div>
+<div class="timeline-marker-container">
+<div class="timeline-marker">
+<i class="fas fa-search"></i>
+</div>
+</div>
+<div class="timeline-card">
+<div class="flex justify-between items-start">
+<div class="card-icon-box">
+<i class="fas fa-clipboard-list"></i>
+</div>
+<span class="tag tag-plan">Base</span>
+</div>
+<h3 class="card-title">Planejamento Inicial</h3>
+<p class="card-desc">Levantamento da base legada e definição de áreas prioritárias.</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="timeline-item phase-2">
+<div class="month-label">Meses 2-3</div>
+<div class="phase-label">Execução</div>
+<div class="timeline-marker-container">
+<div class="timeline-marker">
+<i class="fas fa-satellite"></i>
+</div>
+</div>
+<div class="timeline-card">
+<div class="flex justify-between items-start">
+<div class="card-icon-box">
+<i class="fas fa-map-marked-alt"></i>
+</div>
+<span class="tag tag-act">Core</span>
+</div>
+<h3 class="card-title">Coleta &amp; Processamento</h3>
+<p class="card-desc">Varredura de campo e processamento IA de imagens de satélite.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="timeline-item phase-3">
+<div class="month-label">Mês 4</div>
+<div class="phase-label">Entrega</div>
+<div class="timeline-marker-container">
+<div class="timeline-marker">
+<i class="fas fa-cogs"></i>
+</div>
+</div>
+<div class="timeline-card">
+<div class="flex justify-between items-start">
+<div class="card-icon-box">
+<i class="fas fa-robot"></i>
+</div>
+<span class="tag tag-dlv">Setup</span>
+</div>
+<h3 class="card-title">PGV &amp; Treinamento IA</h3>
+<p class="card-desc">Validação da Planta de Valores e configuração do assistente.</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="timeline-item phase-4">
+<div class="month-label">Mês 5</div>
+<div class="phase-label">Go-Live</div>
+<div class="timeline-marker-container">
+<div class="timeline-marker">
+<i class="fas fa-rocket"></i>
+</div>
+</div>
+<div class="timeline-card">
+<div class="flex justify-between items-start">
+<div class="card-icon-box">
+<i class="fas fa-bullhorn"></i>
+</div>
+<span class="tag tag-go">Launch</span>
+</div>
+<h3 class="card-title">Lançamento Oficial</h3>
+<p class="card-desc">Início da operação do AI Agent e notificação dos contribuintes.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="page-number">09</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Solução Integrada - PLANURBI</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #f8fafc; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #ffffff;
+            color: #1e293b;
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23f1f5f9" fill-opacity="0.8"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+        }
+
+        /* Header Styling */
+        .header-section {
+            padding: 2.5rem 4rem 1rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .title-group h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-group p {
+            color: #64748b;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .badge-unique {
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Main Columns Area */
+        .pillars-container {
+            display: flex;
+            flex: 1;
+            padding: 1rem 4rem 2rem 4rem;
+            gap: 2rem;
+            align-items: stretch;
+            position: relative;
+        }
+
+        .pillar-card {
+            flex: 1;
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-top: 6px solid transparent;
+            transition: transform 0.3s ease;
+        }
+
+        .pillar-card.geo {
+            border-top-color: #2563eb; /* Blue 600 */
+            background-color: #eff6ff; /* Blue 50 */
+        }
+
+        .pillar-card.ai {
+            border-top-color: #059669; /* Emerald 600 */
+            background-color: #ecfdf5; /* Emerald 50 */
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .geo .icon-box {
+            background-color: #ffffff;
+            color: #2563eb;
+        }
+
+        .ai .icon-box {
+            background-color: #ffffff;
+            color: #059669;
+        }
+
+        .pillar-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .feature-item i {
+            margin-top: 0.25rem;
+            margin-right: 0.75rem;
+        }
+
+        .geo .feature-item i { color: #2563eb; }
+        .ai .feature-item i { color: #059669; }
+
+        /* Central Connector */
+        .connector {
+            position: absolute;
+            left: 50%;
+            top: 40%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            background-color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color: #64748b;
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+
+        /* Bottom Results Bar */
+        .results-bar {
+            background-color: #1e293b;
+            margin: 0 4rem 3rem 4rem;
+            padding: 1.5rem 3rem;
+            border-radius: 1rem;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-item {
+            display: flex;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .result-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.25rem;
+        }
+
+        .result-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            margin-bottom: 0.25rem;
+        }
+
+        .result-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .result-separator {
+            width: 1px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Decorative background graphic for results */
+        .results-bg {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            opacity: 0.05;
+            font-size: 10rem;
+            line-height: 0;
+            transform: translate(20%, 20%);
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 2rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="header-section">
+<div class="title-group">
+<h1>A Solução <span class="text-blue-600">PLANURBI</span></h1>
+<p>Integração total entre o mundo físico e o atendimento digital.</p>
+</div>
+<div class="badge-unique">
+<i class="fas fa-star mr-2"></i> Solução Exclusiva no Mercado
+            </div>
+</div>
+<!-- Pillars -->
+<div class="pillars-container">
+<!-- Pillar 1: Geo Intelligence -->
+<div class="pillar-card geo">
+<div class="icon-box">
+<i class="fas fa-map-marked-alt"></i>
+</div>
+<h2 class="pillar-title">1. Inteligência Geográfica</h2>
+<ul class="feature-list">
+<li class="feature-item">
+<i class="fas fa-check-circle"></i>
+<p><strong>Mapeamento de Precisão:</strong> Coleta via App PWA com opção RTK-GPS centimétrico (1-2cm) - Conformidade total NBR 17047.</p>
+</li>
+<li class="feature-item">
+<i class="fas fa-check-circle"></i>
+<p><strong>Validação por IA:</strong> Cruzamento automático de dados de campo com imagens de satélite.</p>
+</li>
+<li class="feature-item">
+<i class="fas fa-check-circle"></i>
+<p><strong>Tríplice Evidência:</strong> Blindagem jurídica contra contestações de valor venal.</p>
+</li>
+<li class="feature-item">
+<i class="fas fa-check-circle"></i>
+<p><strong>Três Níveis:</strong> Básico (GPS), CIB-Ready (RTK), Premium (Aerofoto+RTK).</p>
+</li>
+</ul>
+<div class="mt-auto pt-4 text-blue-600 font-bold text-sm flex items-center">
+<i class="fas fa-arrow-right mr-2"></i> Gera a Base de Cálculo Real
+                </div>
+</div>
+<!-- Central Connector -->
+<div class="connector">
+<i class="fas fa-plus"></i>
+</div>
+<!-- Pillar 2: AI Agent -->
+<div class="pillar-card ai">
+<div class="icon-box">
+<i class="fab fa-whatsapp"></i>
+</div>
+<h2 class="pillar-title">2. AI Agent - Atendimento</h2>
+<ul class="feature-list">
+<li class="feature-item">
+<i class="fas fa-check-circle"></i>
+<p><strong>Canal Nativo WhatsApp:</strong> Sem necessidade de baixar novos aplicativos ou cadastros complexos.</p>
+</li>
+<li class="feature-item">
+<i class="fas fa-check-circle"></i>
+<p><strong>Transparência Fiscal:</strong> Explicação didática e instantânea sobre o cálculo do IPTU.</p>
+</li>
+<li class="feature-item">
+<i class="fas fa-check-circle"></i>
+<p><strong>Automação 24/7:</strong> Emissão de boletos e parcelamentos sem intervenção humana.</p>
+</li>
+</ul>
+<div class="mt-auto pt-4 text-emerald-600 font-bold text-sm flex items-center">
+<i class="fas fa-arrow-right mr-2"></i> Garante a Arrecadação Efetiva
+                </div>
+</div>
+</div>
+<!-- Bottom Results -->
+<div class="results-bar">
+<i class="fas fa-chart-line results-bg"></i>
+<div class="result-item">
+<div class="result-icon text-blue-300">
+<i class="fas fa-shield-alt"></i>
+</div>
+<div class="result-text">
+<span class="result-label">Segurança</span>
+<span class="result-value">Conformidade Legal</span>
+</div>
+</div>
+<div class="result-separator"></div>
+<div class="result-item">
+<div class="result-icon text-green-300">
+<i class="fas fa-hand-holding-usd"></i>
+</div>
+<div class="result-text">
+<span class="result-label">Financeiro</span>
+<span class="result-value">Máxima Arrecadação</span>
+</div>
+</div>
+<div class="result-separator"></div>
+<div class="result-item">
+<div class="result-icon text-pink-300">
+<i class="fas fa-users"></i>
+</div>
+<div class="result-text">
+<span class="result-label">Sociedade</span>
+<span class="result-value">Paz Social &amp; Confiança</span>
+</div>
+</div>
+</div>
+<div class="slide-number">03</div>
+</div>
+</body>
+</html>

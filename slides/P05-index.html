@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pilar 1 - Compliance e Blindagem</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #f8fafc; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            background-color: white;
+            font-family: 'Roboto', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Left Panel - Content Area */
+        .left-panel {
+            width: 50%;
+            height: 100%;
+            padding: 3rem 3rem 3rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #ffffff;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Right Panel - Visual Area */
+        .right-panel {
+            width: 50%;
+            height: 100%;
+            position: relative;
+            background-color: #1e293b; /* Slate 900 */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Background Pattern for Right Panel */
+        .grid-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 1;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: #1e3a8a; /* Blue 900 */
+        }
+
+        /* Badge Style */
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background-color: #ecfdf5; /* Emerald 50 */
+            color: #059669; /* Emerald 600 */
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+            border: 1px solid #a7f3d0;
+        }
+
+        /* List Styling */
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* Stat Card */
+        .stat-card {
+            background-color: #1e40af; /* Blue 800 */
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            width: 100px;
+            height: 100px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        /* Document Simulation in Right Panel */
+        .doc-mockup {
+            width: 380px;
+            height: 520px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+            padding: 2rem;
+            transform: rotate(-3deg);
+            transition: transform 0.5s ease;
+        }
+
+        .doc-mockup:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .doc-header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .doc-lines div {
+            height: 8px;
+            background-color: #f1f5f9;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+
+        .doc-chart {
+            height: 120px;
+            background-color: #eff6ff;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding-bottom: 10px;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .bar {
+            width: 20px;
+            background-color: #3b82f6;
+            border-radius: 2px 2px 0 0;
+        }
+
+        .stamp-approved {
+            position: absolute;
+            bottom: 3rem;
+            right: -2rem;
+            width: 140px;
+            height: 140px;
+            border: 4px solid #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #059669;
+            font-weight: 900;
+            font-size: 1.2rem;
+            transform: rotate(-15deg);
+            background-color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-transform: uppercase;
+            line-height: 1.1;
+            padding: 10px;
+        }
+
+        .shield-icon {
+            position: absolute;
+            top: 2rem;
+            right: 3rem;
+            font-size: 12rem;
+            color: rgba(255, 255, 255, 0.03);
+            z-index: 2;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 2rem;
+            left: 4rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Left Panel: Content -->
+<div class="left-panel">
+<div class="pill-badge">
+<i class="fas fa-file-contract mr-2"></i>
+                Pilar 1: Segurança Jurídica
+            </div>
+<h1 class="text-4xl font-extrabold mb-6 leading-tight text-slate-900">
+                Compliance Automático &amp; <br/>
+<span class="text-blue-600">Blindagem da Gestão</span>
+</h1>
+<p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                Garanta a conformidade total com órgãos de controle através de processos auditáveis e geração automática de documentos regulatórios.
+            </p>
+<div class="space-y-6">
+<!-- Item 1 -->
+<div class="feature-item">
+<div class="icon-box">
+<i class="fas fa-university"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-800 mb-1">Geração Automática da PGV</h3>
+<p class="text-slate-500 text-sm leading-relaxed">
+                            Relatórios prontos para SPU (Secretaria do Patrimônio da União) e Tribunal de Contas, eliminando retrabalho técnico.
+                        </p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="feature-item">
+<div class="icon-box">
+<i class="fas fa-fingerprint"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-slate-800 mb-1">Trilhas de Auditoria</h3>
+<p class="text-slate-500 text-sm leading-relaxed">
+                            Registro imutável de todas as alterações cadastrais, garantindo transparência e rastreabilidade total.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Stat Highlight -->
+<div class="stat-card">
+<div class="text-4xl font-extrabold mr-4 text-green-400">-70%</div>
+<div>
+<div class="font-bold text-white text-lg">Redução de Contestações</div>
+<div class="text-blue-200 text-sm">Menos processos judiciais por divergência de valor venal</div>
+</div>
+</div>
+<div class="page-number">05</div>
+</div>
+<!-- Right Panel: Visual Mockup -->
+<div class="right-panel">
+<div class="grid-pattern"></div>
+<i class="fas fa-shield-alt shield-icon"></i>
+<!-- Document Mockup -->
+<div class="doc-mockup">
+<div class="doc-header">
+<div class="flex items-center">
+<div class="w-8 h-8 bg-blue-600 rounded mr-3 flex items-center justify-center text-white text-xs">
+<i class="fas fa-building"></i>
+</div>
+<div>
+<div class="text-xs font-bold text-slate-800 uppercase">Prefeitura Municipal</div>
+<div class="text-[10px] text-slate-500">Secretaria da Fazenda</div>
+</div>
+</div>
+<div class="text-[10px] bg-slate-100 px-2 py-1 rounded text-slate-500 font-mono">DOC-2026-REF</div>
+</div>
+<h4 class="font-bold text-slate-800 mb-4 text-sm text-center border-b border-slate-100 pb-2">
+                    PLANTA GENÉRICA DE VALORES (PGV)
+                </h4>
+<div class="doc-lines">
+<div style="width: 100%"></div>
+<div style="width: 90%"></div>
+<div style="width: 95%"></div>
+<div style="width: 85%"></div>
+</div>
+<div class="doc-chart">
+<div class="bar" style="height: 40%"></div>
+<div class="bar" style="height: 60%"></div>
+<div class="bar" style="height: 50%"></div>
+<div class="bar" style="height: 80%"></div>
+<div class="bar" style="height: 70%"></div>
+</div>
+<div class="doc-lines">
+<div style="width: 100%"></div>
+<div style="width: 92%"></div>
+<div style="width: 88%"></div>
+</div>
+<!-- Footer with signatures mock -->
+<div class="mt-8 flex justify-between border-t pt-2 border-slate-200">
+<div class="w-16 h-2 bg-slate-300 rounded"></div>
+<div class="w-16 h-2 bg-slate-300 rounded"></div>
+</div>
+<!-- Stamp -->
+<div class="stamp-approved">
+<div class="text-xs mb-1">AUDITORIA</div>
+<div class="text-lg font-black">CONFORME</div>
+<div class="text-[10px] mt-1">LEI 13.240/15</div>
+</div>
+</div>
+<!-- Floating Compliance Tags -->
+<div class="absolute top-20 left-20 bg-white px-3 py-1 rounded shadow-lg text-xs font-bold text-blue-800 flex items-center z-20">
+<i class="fas fa-check text-green-500 mr-2"></i> SPU Validado
+            </div>
+<div class="absolute bottom-32 right-20 bg-white px-3 py-1 rounded shadow-lg text-xs font-bold text-blue-800 flex items-center z-20">
+<i class="fas fa-check text-green-500 mr-2"></i> TCE Aprovado
+            </div>
+</div>
+</div>
+</body>
+</html>

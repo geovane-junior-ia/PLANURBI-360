@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Investimento e Modelos de Contratação</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #f8fafc; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+            font-family: 'Roboto', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Decor */
+        .bg-circle-1 {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background-color: #f1f5f9;
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .bg-circle-2 {
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background-color: #eff6ff;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* Header */
+        .header-area {
+            padding: 3rem 4rem 1rem 4rem;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #1e3a8a; /* Blue 900 */
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            padding: 1rem 4rem 3rem 4rem;
+            gap: 2rem;
+            z-index: 10;
+            align-items: stretch;
+        }
+
+        /* Pricing Cards */
+        .price-card {
+            flex: 1;
+            background-color: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Card Header */
+        .card-header {
+            padding: 2rem 2rem 1.5rem 2rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .card-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            font-size: 0.875rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Card Body (Price) */
+        .card-body {
+            padding: 1.5rem 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-display {
+            margin-bottom: 1.5rem;
+        }
+
+        .price-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 0.25rem;
+        }
+
+        .price-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            line-height: 1;
+        }
+
+        .price-sub {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+
+        /* Feature List */
+        .feature-list {
+            margin-top: auto;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+            color: #475569;
+        }
+
+        .feature-item i {
+            margin-right: 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        /* Styling Variations */
+        /* Module 1: Geo (Blue) */
+        .style-geo { border-top: 6px solid #3b82f6; }
+        .style-geo .card-icon-wrapper { background-color: #eff6ff; color: #2563eb; }
+        .style-geo .check-icon { color: #3b82f6; }
+
+        /* Module 2: AI (Green) */
+        .style-ai { border-top: 6px solid #059669; }
+        .style-ai .card-icon-wrapper { background-color: #ecfdf5; color: #059669; }
+        .style-ai .check-icon { color: #059669; }
+        .style-ai .highlight-bg { background-color: #f0fdf4; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+
+        /* ROI Banner at Bottom */
+        .roi-banner {
+            background: linear-gradient(90deg, #1e3a8a, #1e40af);
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 4rem 2rem 4rem;
+            z-index: 10;
+            box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.3);
+        }
+
+        .roi-text h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .roi-text p {
+            font-size: 0.9rem;
+            color: #bfdbfe;
+        }
+
+        .roi-badge {
+            background-color: #10b981; /* Emerald 500 */
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Decorations -->
+<div class="bg-circle-1"></div>
+<div class="bg-circle-2"></div>
+<!-- Header -->
+<div class="header-area">
+<h1>Investimento &amp; <span class="text-blue-600">Modelos de Contratação</span></h1>
+<p class="subtitle">Transparência total e flexibilidade para atender à realidade fiscal do município</p>
+</div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Card 1: Georreferenciamento -->
+<div class="price-card style-geo">
+<div class="card-header">
+<div class="card-icon-wrapper">
+<i class="fas fa-map-marked-alt"></i>
+</div>
+<h2 class="card-title">Módulo Georreferenciamento</h2>
+<p class="card-desc">Levantamento cadastral completo com inteligência artificial e processamento de imagens.</p>
+</div>
+<div class="card-body">
+<div class="price-display">
+<div class="price-label">Investimento Único</div>
+<div class="price-value text-3xl">Sob Consulta</div>
+<div class="price-sub">Dimensionado pelo nº de imóveis</div>
+</div>
+<div class="feature-list">
+<p class="text-xs font-bold text-slate-400 uppercase mb-3">O que está incluso:</p>
+<div class="feature-item">
+<i class="fas fa-check-circle check-icon"></i>
+<span>Coleta de campo com App PWA</span>
+</div>
+<div class="feature-item">
+<i class="fas fa-check-circle check-icon"></i>
+<span>Processamento de Imagens de Satélite</span>
+</div>
+<div class="feature-item">
+<i class="fas fa-check-circle check-icon"></i>
+<span>Entrega da PGV para SPU/TCE</span>
+</div>
+<div class="feature-item">
+<i class="fas fa-check-circle check-icon"></i>
+<span>Treinamento da Equipe Técnica</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: AI Agent -->
+<div class="price-card style-ai">
+<div class="card-header">
+<div class="card-icon-wrapper">
+<i class="fas fa-robot"></i>
+</div>
+<h2 class="card-title">Módulo AI Agent</h2>
+<p class="card-desc">Atendimento automatizado 24/7 via WhatsApp com integração aos sistemas tributários.</p>
+</div>
+<div class="card-body">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="price-label">Setup (Implantação)</div>
+<div class="price-value text-2xl">R$ 150.000,00</div>
+</div>
+<div class="text-right">
+<div class="price-label">Mensalidade (SaaS)</div>
+<div class="price-value text-2xl text-green-600">R$ 4.500,00</div>
+</div>
+</div>
+<div class="highlight-bg">
+<div class="feature-item">
+<i class="fas fa-check-circle check-icon"></i>
+<span class="font-medium text-slate-700">Modelo SaaS: Sempre atualizado</span>
+</div>
+<div class="feature-item">
+<i class="fas fa-check-circle check-icon"></i>
+<span>Hospedagem segura e backup inclusos</span>
+</div>
+<div class="feature-item">
+<i class="fas fa-check-circle check-icon"></i>
+<span>Integração API Oficial WhatsApp Business</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RTK Options Section -->
+<div style="padding: 0 4rem 1rem 4rem; z-index: 10;">
+<div style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 1rem;">
+<h3 style="color: #065f46; font-weight: 700; font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center;">
+<i class="fas fa-satellite-dish" style="margin-right: 0.75rem; font-size: 1.25rem;"></i>
+Opções de Contratação RTK-GPS (CIB-Ready)
+</h3>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+<div style="background-color: white; border-radius: 8px; padding: 1rem; border-left: 4px solid #059669;">
+<div style="font-weight: 600; color: #065f46; font-size: 0.875rem; margin-bottom: 0.5rem;">🔧 Equipamento Próprio</div>
+<div style="color: #047857; font-size: 0.875rem;">R$ 30-40k por equipe</div>
+<div style="color: #6b7280; font-size: 0.75rem; margin-top: 0.25rem;">Investimento único</div>
+</div>
+<div style="background-color: white; border-radius: 8px; padding: 1rem; border-left: 4px solid #2563eb;">
+<div style="font-weight: 600; color: #1e40af; font-size: 0.875rem; margin-bottom: 0.5rem;">📡 Serviço NTRIP Comercial</div>
+<div style="color: #1d4ed8; font-size: 0.875rem;">R$ 500-2k/mês</div>
+<div style="color: #6b7280; font-size: 0.75rem; margin-top: 0.25rem;">Por equipe/linha de base</div>
+</div>
+<div style="background-color: white; border-radius: 8px; padding: 1rem; border-left: 4px solid #f59e0b;">
+<div style="font-weight: 600; color: #92400e; font-size: 0.875rem; margin-bottom: 0.5rem;">🌐 Rede CORS IBGE</div>
+<div style="color: #b45309; font-size: 0.875rem;">Gratuito</div>
+<div style="color: #6b7280; font-size: 0.75rem; margin-top: 0.25rem;">Onde disponível</div>
+</div>
+</div>
+<div style="margin-top: 1rem; color: #047857; font-size: 0.875rem; font-style: italic;">
+💡 <strong>Recomendação:</strong> Para municípios médios/grandes, o modelo CIB-Ready com RTK garante conformidade NBR 17047 e elimina riscos jurídicos.
+</div>
+</div>
+</div>
+<!-- ROI Bottom Banner -->
+<div class="roi-banner">
+<div class="flex items-center">
+<div class="mr-4 bg-blue-700 p-3 rounded-full text-white">
+<i class="fas fa-chart-line text-xl"></i>
+</div>
+<div class="roi-text">
+<h3>Payback Acelerado</h3>
+<p>O incremento de arrecadação cobre o investimento total entre <strong class="text-white">6 a 12 meses</strong>.</p>
+</div>
+</div>
+<div class="roi-badge">
+<i class="fas fa-thumbs-up mr-2"></i> ROI Positivo no 1º Ano
+        </div>
+</div>
+<div class="page-number">11</div>
+</div>
+</body>
+</html>

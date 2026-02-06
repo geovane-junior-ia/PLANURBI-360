@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANURBI - Apresentação Executiva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0f172a;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container {
+            display: flex;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* ========== SIDEBAR MENU ========== */
+        .sidebar {
+            width: 280px;
+            background-color: #1e293b;
+            border-right: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease;
+            z-index: 100;
+            position: relative;
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem 1.25rem;
+            background-color: #0f172a;
+            border-bottom: 1px solid #334155;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .sidebar-logo .icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .sidebar-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .slides-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.75rem;
+        }
+
+        .slide-item {
+            display: flex;
+            align-items: center;
+            padding: 0.875rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            background-color: #1e293b;
+        }
+
+        .slide-item:hover {
+            background-color: #334155;
+            border-color: #475569;
+        }
+
+        .slide-item.active {
+            background-color: #1e40af;
+            border-color: #3b82f6;
+        }
+
+        .slide-number {
+            width: 32px;
+            height: 32px;
+            background-color: #334155;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .slide-item.active .slide-number {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .slide-title {
+            color: #cbd5e1;
+            font-size: 0.875rem;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .slide-item.active .slide-title {
+            color: white;
+            font-weight: 600;
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.25rem;
+            border-top: 1px solid #334155;
+            background-color: #0f172a;
+        }
+
+        .help-button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #334155;
+            border: none;
+            border-radius: 8px;
+            color: #cbd5e1;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .help-button:hover {
+            background-color: #475569;
+            color: white;
+        }
+
+        .help-button i {
+            margin-right: 0.5rem;
+        }
+
+        /* ========== MAIN CONTENT AREA ========== */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .top-bar {
+            height: 60px;
+            background-color: #1e293b;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            z-index: 50;
+        }
+
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .toggle-sidebar {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            margin-right: 1rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .toggle-sidebar:hover {
+            background-color: #334155;
+            color: white;
+        }
+
+        .progress-info {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .progress-info strong {
+            color: white;
+        }
+
+        .top-bar-right {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .control-button {
+            background-color: #334155;
+            border: none;
+            color: #cbd5e1;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        .control-button:hover {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .control-button i {
+            margin-right: 0.5rem;
+        }
+
+        .slide-viewer {
+            flex: 1;
+            background-color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .slide-frame {
+            width: 100%;
+            height: 100%;
+            max-width: 1280px;
+            max-height: 720px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slide-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(30, 41, 59, 0.9);
+            border: 1px solid #475569;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .nav-arrow:hover {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-arrow.prev {
+            left: 1rem;
+        }
+
+        .nav-arrow.next {
+            right: 1rem;
+        }
+
+        .nav-arrow:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-arrow:disabled:hover {
+            background-color: rgba(30, 41, 59, 0.9);
+            transform: translateY(-50%) scale(1);
+        }
+
+        /* Help Modal */
+        .help-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .help-modal.active {
+            display: flex;
+        }
+
+        .help-content {
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .help-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .help-header h2 {
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .close-help {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.25rem;
+            transition: color 0.2s;
+        }
+
+        .close-help:hover {
+            color: white;
+        }
+
+        .help-shortcuts {
+            color: #cbd5e1;
+        }
+
+        .shortcut-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            background-color: #0f172a;
+            border-radius: 8px;
+        }
+
+        .shortcut-key {
+            background-color: #334155;
+            padding: 0.375rem 0.75rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: white;
+            min-width: 80px;
+            text-align: center;
+            margin-right: 1rem;
+        }
+
+        .shortcut-desc {
+            font-size: 0.9rem;
+        }
+
+        /* Loading Indicator */
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        /* Scrollbar Styling */
+        .slides-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .slides-list::-webkit-scrollbar-track {
+            background: #0f172a;
+            border-radius: 3px;
+        }
+
+        .slides-list::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 3px;
+        }
+
+        .slides-list::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Fullscreen Mode */
+        .presentation-container:-webkit-full-screen {
+            width: 100%;
+            height: 100%;
+        }
+
+        .presentation-container:-moz-full-screen {
+            width: 100%;
+            height: 100%;
+        }
+
+        .presentation-container:fullscreen {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container" id="presentationContainer">
+        <!-- Sidebar Menu -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div>
+                        <div class="sidebar-title">PLANURBI</div>
+                        <div class="sidebar-subtitle">Apresentação Executiva</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slides-list" id="slidesList">
+                <!-- Slides will be populated by JavaScript -->
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="help-button" onclick="toggleHelp()">
+                    <i class="fas fa-keyboard"></i>
+                    Atalhos do Teclado
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="toggle-sidebar" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="progress-info">
+                        Slide <strong id="currentSlideNum">1</strong> de <strong id="totalSlides">13</strong>
+                    </div>
+                </div>
+                <div class="top-bar-right">
+                    <button class="control-button" onclick="toggleFullscreen()">
+                        <i class="fas fa-expand"></i>
+                        Tela Cheia
+                    </button>
+                </div>
+            </div>
+
+            <div class="slide-viewer">
+                <div class="nav-arrow prev" id="prevBtn" onclick="previousSlide()">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+
+                <div class="slide-frame">
+                    <iframe id="slideFrame" src=""></iframe>
+                </div>
+
+                <div class="nav-arrow next" id="nextBtn" onclick="nextSlide()">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div class="help-modal" id="helpModal" onclick="closeHelpIfClickOutside(event)">
+            <div class="help-content" onclick="event.stopPropagation()">
+                <div class="help-header">
+                    <h2>Atalhos do Teclado</h2>
+                    <button class="close-help" onclick="toggleHelp()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="help-shortcuts">
+                    <div class="shortcut-item">
+                        <div class="shortcut-key">→ ou PgDn</div>
+                        <div class="shortcut-desc">Próximo slide</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-key">← ou PgUp</div>
+                        <div class="shortcut-desc">Slide anterior</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-key">Home</div>
+                        <div class="shortcut-desc">Primeiro slide</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-key">End</div>
+                        <div class="shortcut-desc">Último slide</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-key">F ou F11</div>
+                        <div class="shortcut-desc">Modo tela cheia</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-key">Esc</div>
+                        <div class="shortcut-desc">Sair da tela cheia</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-key">M</div>
+                        <div class="shortcut-desc">Mostrar/Ocultar menu</div>
+                    </div>
+                    <div class="shortcut-item">
+                        <div class="shortcut-key">? ou H</div>
+                        <div class="shortcut-desc">Mostrar esta ajuda</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Slide definitions
+        const slides = [
+            { file: 'index.html', title: 'Capa - Gestão Tributária 360°' },
+            { file: 'P02-index.html', title: 'Desafio Urgente' },
+            { file: 'P03-index.html', title: 'A Solução PLANURBI' },
+            { file: 'P04-index.html', title: 'Georreferenciamento com IA' },
+            { file: 'P04B-index.html', title: 'Níveis de Conformidade CIB' },
+            { file: 'P05-index.html', title: 'Compliance e Blindagem' },
+            { file: 'P06-index.html', title: 'AI Agent 24/7' },
+            { file: 'P07-index.html', title: 'Eficiência Operacional' },
+            { file: 'P08-index.html', title: 'Impacto Financeiro (ROI)' },
+            { file: 'P09-index.html', title: 'Cronograma de Implementação' },
+            { file: 'P10-index.html', title: 'Segurança Jurídica' },
+            { file: 'P11-index.html', title: 'Investimento e Contratação' },
+            { file: 'P12-index.html', title: 'Próximos Passos' }
+        ];
+
+        let currentSlide = 0;
+        const slideFrame = document.getElementById('slideFrame');
+        const slidesList = document.getElementById('slidesList');
+        const currentSlideNum = document.getElementById('currentSlideNum');
+        const totalSlides = document.getElementById('totalSlides');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Initialize presentation
+        function init() {
+            totalSlides.textContent = slides.length;
+            populateSlidesList();
+            loadSlide(0);
+        }
+
+        // Populate slides list in sidebar
+        function populateSlidesList() {
+            slidesList.innerHTML = '';
+            slides.forEach((slide, index) => {
+                const slideItem = document.createElement('div');
+                slideItem.className = 'slide-item';
+                slideItem.innerHTML = `
+                    <div class="slide-number">${String(index + 1).padStart(2, '0')}</div>
+                    <div class="slide-title">${slide.title}</div>
+                `;
+                slideItem.onclick = () => loadSlide(index);
+                slidesList.appendChild(slideItem);
+            });
+        }
+
+        // Load specific slide
+        function loadSlide(index) {
+            if (index < 0 || index >= slides.length) return;
+            
+            currentSlide = index;
+            slideFrame.src = `slides/${slides[index].file}`;
+            currentSlideNum.textContent = index + 1;
+
+            // Update sidebar active state
+            document.querySelectorAll('.slide-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+
+            // Update navigation buttons
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === slides.length - 1;
+
+            // Scroll sidebar to show current slide
+            const activeItem = slidesList.children[index];
+            if (activeItem) {
+                activeItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Navigation functions
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                loadSlide(currentSlide + 1);
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                loadSlide(currentSlide - 1);
+            }
+        }
+
+        function firstSlide() {
+            loadSlide(0);
+        }
+
+        function lastSlide() {
+            loadSlide(slides.length - 1);
+        }
+
+        // Sidebar toggle
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('hidden');
+        }
+
+        // Help modal
+        function toggleHelp() {
+            document.getElementById('helpModal').classList.toggle('active');
+        }
+
+        function closeHelpIfClickOutside(event) {
+            if (event.target.id === 'helpModal') {
+                toggleHelp();
+            }
+        }
+
+        // Fullscreen toggle
+        function toggleFullscreen() {
+            const container = document.getElementById('presentationContainer');
+            
+            if (!document.fullscreenElement) {
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                } else if (container.msRequestFullscreen) {
+                    container.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Don't intercept if typing in input
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+            switch(e.key) {
+                case 'ArrowRight':
+                case 'PageDown':
+                    e.preventDefault();
+                    nextSlide();
+                    break;
+                case 'ArrowLeft':
+                case 'PageUp':
+                    e.preventDefault();
+                    previousSlide();
+                    break;
+                case 'Home':
+                    e.preventDefault();
+                    firstSlide();
+                    break;
+                case 'End':
+                    e.preventDefault();
+                    lastSlide();
+                    break;
+                case 'f':
+                case 'F':
+                    if (!e.shiftKey && !e.ctrlKey && !e.altKey) {
+                        e.preventDefault();
+                        toggleFullscreen();
+                    }
+                    break;
+                case 'F11':
+                    e.preventDefault();
+                    toggleFullscreen();
+                    break;
+                case 'Escape':
+                    if (document.fullscreenElement) {
+                        document.exitFullscreen();
+                    } else if (document.getElementById('helpModal').classList.contains('active')) {
+                        toggleHelp();
+                    }
+                    break;
+                case 'm':
+                case 'M':
+                    e.preventDefault();
+                    toggleSidebar();
+                    break;
+                case '?':
+                case 'h':
+                case 'H':
+                    e.preventDefault();
+                    toggleHelp();
+                    break;
+            }
+        });
+
+        // Initialize on page load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
